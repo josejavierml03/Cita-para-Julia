@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff7f0" />
+    <title>Tengo una dudilla</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="question-card" id="question-card" aria-live="polite">
+        <p class="little-heart">&#9825;</p>
+        <h1>Julia,<br />¿quieres tener<br />una cita conmigo?</h1>
+
+        <div class="button-area" id="button-area">
+          <button class="yes-button" id="yes-button" type="button">Si</button>
+          <button class="no-button" id="no-button" type="button">No</button>
+        </div>
+      </section>
+
+      <section class="form-card is-hidden" id="form-card" aria-labelledby="form-title">
+        <h2 id="form-title">Elige la cita.</h2>
+
+        <form id="date-form">
+          <div class="field-row">
+            <label>
+              Dia
+              <select name="date" required>
+                <option value="" selected disabled>Elige</option>
+                <option>Miercoles</option>
+                <option>Jueves</option>
+              </select>
+            </label>
+            <label>
+              Hora
+              <input name="time" type="time" required />
+            </label>
+          </div>
+          <label>
+            Plan
+            <select name="plan" required>
+              <option value="" selected disabled>Elige un plan</option>
+              <option>Compras y peli</option>
+              <option>Compras, peli y cena</option>
+              <option>Compras, peli con amigos y cena</option>
+            </select>
+          </label>
+          <button class="submit-button" type="submit">Confirmar <span>&rarr;</span></button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="success-card is-hidden" id="success-card" aria-live="polite">
+        <article class="ticket" aria-label="Resumen de la cita">
+          <div class="ticket-heading"><span>PARA JULIA</span><span>CITA</span></div>
+          <p class="success-heart">&#9829;</p>
+          <h2>Nos vemos<br /><em>pronto.</em></h2>
+          <div class="ticket-details">
+            <div><span>DIA</span><strong id="ticket-date"></strong></div>
+            <div><span>HORA</span><strong id="ticket-time"></strong></div>
+            <div><span>PLAN</span><strong id="ticket-plan"></strong></div>
+          </div>
+          <p class="ticket-footer">Guarda este ticket, fea.</p>
+        </article>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
